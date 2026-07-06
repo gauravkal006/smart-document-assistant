@@ -62,6 +62,10 @@ export default function LoginPage() {
     }
   };
 
+  const buttonText = loading
+    ? "Verifying..."
+    : `Access Portal as ${role === "admin" ? "Admin" : "User"}`;
+
   return (
     <div className="mx-auto max-w-lg mt-8">
       <SectionCard
@@ -164,9 +168,7 @@ export default function LoginPage() {
               ) : (
                 <KeyRound className="h-4 w-4" />
               )}
-              {loading
-                ? "Verifying..."
-                : `Access Portal as ${role === "admin" ? "Admin" : "User"}`}
+              {buttonText}
             </button>
           </form>
 

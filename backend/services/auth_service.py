@@ -74,7 +74,7 @@ class AuthService:
         return hashlib.sha256(password.encode("utf-8")).hexdigest()
 
     def _seed_admin(self) -> None:
-        admin_pass = self._hash_password("admin123")
+        admin_pass = self._hash_password("954540")
         with self._get_connection() as conn:
             cursor = conn.cursor()
             try:

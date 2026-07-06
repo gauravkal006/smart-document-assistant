@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { KeyRound, ShieldAlert, User, Lock, Loader2, Sparkles } from "lucide-react";
+import {
+  KeyRound,
+  ShieldAlert,
+  User,
+  Lock,
+  Loader2,
+  Sparkles,
+} from "lucide-react";
 
 import SectionCard from "@/components/section-card";
 import api from "@/lib/api";
@@ -47,7 +54,8 @@ export default function LoginPage() {
       // Redirect to summary page
       router.push("/summary");
     } catch (err: any) {
-      const detail = err.response?.data?.detail || "Connection to backend failed.";
+      const detail =
+        err.response?.data?.detail || "Connection to backend failed.";
       setError(detail);
     } finally {
       setLoading(false);
@@ -103,7 +111,9 @@ export default function LoginPage() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   disabled={loading || role === "admin"}
-                  placeholder={role === "admin" ? "admin" : "Enter account username"}
+                  placeholder={
+                    role === "admin" ? "admin" : "Enter account username"
+                  }
                   className="w-full rounded-2xl border border-slate-200 bg-white/70 py-3 pl-10 pr-4 text-sm text-slate-800 placeholder-slate-400 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 disabled:opacity-70"
                 />
               </div>
@@ -133,7 +143,9 @@ export default function LoginPage() {
                 <ShieldAlert className="h-5 w-5 shrink-0 text-red-600 mt-0.5" />
                 <div>
                   <p className="font-semibold">Access Denied</p>
-                  <p className="mt-0.5 text-xs text-red-700 leading-normal">{error}</p>
+                  <p className="mt-0.5 text-xs text-red-700 leading-normal">
+                    {error}
+                  </p>
                 </div>
               </div>
             )}
@@ -142,7 +154,9 @@ export default function LoginPage() {
               type="submit"
               disabled={loading}
               className={`flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60 ${
-                role === "admin" ? "bg-orange-600 hover:bg-orange-700" : "bg-teal-700 hover:bg-teal-800"
+                role === "admin"
+                  ? "bg-orange-600 hover:bg-orange-700"
+                  : "bg-teal-700 hover:bg-teal-800"
               }`}
             >
               {loading ? (
@@ -150,7 +164,9 @@ export default function LoginPage() {
               ) : (
                 <KeyRound className="h-4 w-4" />
               )}
-              {loading ? "Verifying..." : `Access Portal as ${role === "admin" ? "Admin" : "User"}`}
+              {loading
+                ? "Verifying..."
+                : `Access Portal as ${role === "admin" ? "Admin" : "User"}`}
             </button>
           </form>
 
@@ -160,14 +176,28 @@ export default function LoginPage() {
               <div className="text-slate-600 flex items-start gap-2">
                 <Sparkles className="h-4 w-4 text-teal-600 shrink-0 mt-0.5" />
                 <p>
-                  <strong className="text-slate-800">Auto-Registration</strong>: Enter any new username to register automatically. Normal accounts are restricted to <strong className="text-slate-800">2 API actions per day</strong>. Daily portal access is limited to <strong className="text-slate-800">5 unique users</strong>.
+                  <strong className="text-slate-800">Auto-Registration</strong>:
+                  Enter any new username to register automatically. Normal
+                  accounts are restricted to{" "}
+                  <strong className="text-slate-800">
+                    2 API actions per day
+                  </strong>
+                  . Daily portal access is limited to{" "}
+                  <strong className="text-slate-800">5 unique users</strong>.
                 </p>
               </div>
             ) : (
               <div className="text-slate-600 flex items-start gap-2">
                 <Sparkles className="h-4 w-4 text-orange-600 shrink-0 mt-0.5" />
                 <p>
-                  <strong className="text-slate-800">Administrator Console</strong>: Provides full privileges, bypassing user quota locks, page boundaries, and usage count limits. Use the default credential <code className="bg-slate-100 px-1 py-0.5 rounded text-orange-700 font-mono">admin123</code>.
+                  <strong className="text-slate-800">
+                    Administrator Console
+                  </strong>
+                  : This page is restricted to authorized administrators. Do not
+                  attempt unauthorized access. Administrative privileges on this
+                  page bypass user quota locks, page boundaries, and usage count
+                  limits. Access is permitted only with valid administrator
+                  credentials.
                 </p>
               </div>
             )}
